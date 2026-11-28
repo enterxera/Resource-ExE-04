@@ -552,13 +552,19 @@ def main() -> int:
                         saved_seasons.append({"season": s_num, "title": s.get("name"), "file": f"{mid}/seasons/{saved_s}"})
                         totals["seasons"] += 1
 
-            # From AniList relations (Sequels/Prequels)
+            # From AniList relations (Only TV Sequels & Prequels; filter out movies/OVAs/specials)
             rel_edges = (al_data.get("relations") or {}).get("edges") or []
             for r_idx, edge in enumerate(rel_edges, start=1):
                 rtype = edge.get("relationType")
                 node = edge.get("node") or {}
+                fmt = str(node.get("format") or "").upper()
+                # Exclude movies, OVAs, specials, music, etc. Keep only TV series / anime format
+                if fmt and fmt not in {"TV", "TV_SHORT", "ANIME", "OVA"}:
+                    continue
+                if rtype not in ["SEQUEL", "PREQUEL"]:
+                    continue
                 c_url = (node.get("coverImage") or {}).get("extraLarge")
-                if rtype in ["SEQUEL", "PREQUEL"] and c_url:
+                if c_url:
                     clean_title = re.sub(r"[^a-zA-Z0-9_-]", "_", str((node.get("title") or {}).get("romaji") or f"relation_{r_idx}"))[:40]
                     saved_r = download_file(str(c_url), seasons_dir / f"{rtype.lower()}_{clean_title}", ".jpg", skip_existing=skip_existing)
                     if saved_r:
@@ -568,9 +574,10 @@ def main() -> int:
             if saved_seasons:
                 record["season_posters"] = saved_seasons
 
-        # 5. Episode Preview Stills (16:9)
+        # 5. Episode Preview Stills & Scene Images (16:9)
         if args.with_episodes:
             episodes_dir = anime_dir / "episodes"
+            scenes_dir = anime_dir / "scene_images"
             saved_episodes: list[dict[str, Any]] = []
 
             # From TMDB TV episode stills
@@ -580,6 +587,8 @@ def main() -> int:
                 if still and ep_num:
                     saved_ep = download_file(f"https://image.tmdb.org/t/p/original{still}", episodes_dir / f"ep_{ep_num}", ".jpg", skip_existing=skip_existing)
                     if saved_ep:
+                        # Also copy or download to scene_images for dual accessibility
+                        download_file(f"https://image.tmdb.org/t/p/original{still}", scenes_dir / f"scene_{ep_num}", ".jpg", skip_existing=skip_existing)
                         saved_episodes.append({"episode": ep_num, "title": ep.get("name"), "file": f"{mid}/episodes/{saved_ep}"})
                         totals["episodes"] += 1
 
@@ -590,11 +599,13 @@ def main() -> int:
                     if thumb:
                         saved_ep = download_file(str(thumb), episodes_dir / f"ep_{ep_idx}", ".jpg", skip_existing=skip_existing)
                         if saved_ep:
+                            download_file(str(thumb), scenes_dir / f"scene_{ep_idx}", ".jpg", skip_existing=skip_existing)
                             saved_episodes.append({"episode": ep_idx, "title": ep.get("title"), "file": f"{mid}/episodes/{saved_ep}"})
                             totals["episodes"] += 1
 
             if saved_episodes:
                 record["episode_stills"] = saved_episodes
+                record["scene_images_count"] = len(saved_episodes)
 
         if record.get("sources"):
             manifest_entries[str(mid)] = record
