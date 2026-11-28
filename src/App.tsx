@@ -5,8 +5,8 @@ import { REPO_FILES, type RepoFileItem } from './data/repoFiles';
 import { type AnimeEntry, fetchGzippedJson } from './types/anime';
 import { buildZipBlob } from './utils/zipBuilder';
 
-const DEFAULT_REPO_SLUG = 'enterxera/Resource-ExE-03';
-const REPO_SLUG_STORAGE_KEY = 'anime_assets_repo_slug_v2';
+const DEFAULT_REPO_SLUG = 'enterxera/Resource-ExE-04';
+const REPO_SLUG_STORAGE_KEY = 'anime_assets_repo_slug_v3';
 
 function detectInitialRepoSlug(): string {
   if (typeof window === 'undefined') return DEFAULT_REPO_SLUG;
@@ -48,6 +48,7 @@ export default function App() {
         `${rawBase}/anime_merged.json`,
         './data/anime_merged.json.gz',
         `${rawBase}/anime_merged.json.gz`,
+        'https://raw.githubusercontent.com/enterxera/Resource-ExE-03/main/data/anime_merged.json.gz',
       ]);
 
       setEntries(Array.isArray(loadedEntries) ? loadedEntries : []);

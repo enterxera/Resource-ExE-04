@@ -27,7 +27,7 @@ on:
         default: "0"
         type: string
       mal_ids:
-        description: "Optional comma-separated MAL IDs (e.g. 1,16498,52991)"
+        description: "Optional comma-separated MAL IDs (empty = use saved ui_selections.json or catalog batch)"
         required: false
         default: ""
         type: string
@@ -39,11 +39,11 @@ on:
       save_target:
         description: "Where to save downloaded image files"
         required: false
-        default: "release_archive"
+        default: "repo"
         type: choice
         options:
-          - release_archive
           - repo
+          - release_archive
 
 permissions:
   contents: write
@@ -65,7 +65,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download Full Quality Media Assets & Metadata
+      - name: Download Full Quality Media Assets & Metadata (Honoring UI Selections)
         run: |
           python3 -u scripts/download_assets.py \
             --sources "${{ github.event.inputs.sources || 'all' }}" \
@@ -75,7 +75,8 @@ jobs:
             --mal-ids "${{ github.event.inputs.mal_ids }}" \
             --logo-langs "${{ github.event.inputs.logo_langs || 'en,ja' }}" \
             --with-actors \
-            --with-staff
+            --with-staff \
+            --use-ui-selections
 
       - name: Commit Static Assets to Repository
         if: ${{ (github.event.inputs.save_target || 'repo') == 'repo' }}

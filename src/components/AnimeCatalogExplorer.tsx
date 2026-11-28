@@ -65,7 +65,30 @@ export function AnimeCatalogExplorer({
   const [sortMode, setSortMode] = useState<SortMode>('popularity');
   const [page, setPage] = useState(1);
   const [selectedMalId, setSelectedMalId] = useState<number | null>(null);
-  const [brokenCovers, setBrokenCovers] = useState<Record<number, boolean>>({});
+  const [queuedMalIds, setQueuedMalIds] = useState<number[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = window.localStorage.getItem('anime_assets_queued_ids_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((n) => typeof n === 'number') : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('anime_assets_queued_ids_v1', JSON.stringify(queuedMalIds));
+    } catch {
+      // ignore
+    }
+  }, [queuedMalIds]);
+
+  const toggleQueueId = (malId: number) => {
+    setQueuedMalIds((prev) =>
+      prev.includes(malId) ? prev.filter((id) => id !== malId) : [...prev, malId]
+    );
+  };
 
   const catalogStats = useMemo(() => {
     const total = entries.length;
@@ -374,6 +397,7 @@ export function AnimeCatalogExplorer({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-zinc-800 bg-zinc-950/60 text-xs font-medium text-zinc-400">
+                    <th className="py-2.5 px-3 w-10 text-center">Run</th>
                     <th className="py-2.5 px-4 w-16">MAL ID</th>
                     <th className="py-2.5 px-3">Title &amp; Format</th>
                     <th className="py-2.5 px-3 text-center w-28">AniList</th>
@@ -384,6 +408,7 @@ export function AnimeCatalogExplorer({
                 <tbody className="divide-y divide-zinc-800/70">
                   {pageRows.map((entry) => {
                     const isSelected = selectedEntry?.mal_id === entry.mal_id;
+                    const isQueued = queuedMalIds.includes(entry.mal_id);
                     const title =
                       entry.title_english || entry.title_romaji || `Anime #${entry.mal_id}`;
                     const yr =
@@ -399,6 +424,18 @@ export function AnimeCatalogExplorer({
                           isSelected ? 'bg-zinc-800/70' : 'hover:bg-zinc-900/70'
                         }`}
                       >
+                        <td
+                          className="py-2.5 px-3 text-center align-middle"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isQueued}
+                            onChange={() => toggleQueueId(entry.mal_id)}
+                            aria-label={`Queue MAL ${entry.mal_id} for GitHub Run`}
+                            className="accent-emerald-500 cursor-pointer"
+                          />
+                        </td>
                         <td className="py-2.5 px-4 font-mono text-xs tabular-nums text-zinc-400 align-middle">
                           {entry.mal_id}
                         </td>
@@ -497,7 +534,10 @@ export function AnimeCatalogExplorer({
         {/* Selected Anime Multi-Source Asset Viewer */}
         <AnimeAssetsPanel
           selectedEntry={selectedEntry}
-          repoSlug={cleanSlug || 'enterxera/Resource-ExE-03'}
+          repoSlug={cleanSlug || 'enterxera/Resource-ExE-04'}
+          onRepoSlugChange={onRepoSlugChange}
+          queuedMalIds={queuedMalIds}
+          onClearQueue={() => setQueuedMalIds([])}
         />
       </section>
     </div>

@@ -42,15 +42,25 @@ export interface AnimeEntry {
   [key: string]: unknown;
 }
 
+export interface VoiceActorInfo {
+  id?: number;
+  name?: string;
+  nativeName?: string;
+  image?: string;
+  language?: string;
+}
+
 export interface VoiceActorPair {
   characterId: number;
   characterName: string;
+  characterNativeName?: string;
   characterImage: string;
   characterRole: string;
   actorId?: number;
   actorName?: string;
   actorNativeName?: string;
   actorImage?: string;
+  allVoiceActors?: VoiceActorInfo[];
 }
 
 export interface StaffMember {
@@ -106,6 +116,7 @@ export interface SeasonPosterItem {
 
 export interface EpisodeStillItem {
   episodeNumber: number;
+  seasonNumber?: number;
   title: string;
   thumbnail: string;
   previewThumbnail: string;
@@ -122,11 +133,47 @@ export interface CustomUploadedSlot {
   filesize: number;
 }
 
+export interface AvatarOverride {
+  characterId: number;
+  characterName?: string;
+  activeMode?: 'character' | 'actor' | 'custom';
+  characterCustomUrl?: string;
+  actorCustomUrl?: string;
+  included?: boolean;
+}
+
+export interface StaffOverride {
+  staffId: number;
+  name?: string;
+  customUrl?: string;
+  included?: boolean;
+}
+
 export interface ActiveSlots {
   posterUrl: string;
   backdropUrl: string;
   bannerUrl: string;
   logoUrl: string;
+  avatarOverrides?: Record<string, AvatarOverride>;
+  staffOverrides?: Record<string, StaffOverride>;
+}
+
+export interface GitHubRunConfig {
+  sources: string;
+  quality: 'original' | 'standard';
+  limit: string;
+  offset: string;
+  mal_ids: string;
+  logo_langs: string;
+  save_target: 'repo' | 'release_archive';
+  selected_mal_ids: number[];
+  updated_at?: string;
+}
+
+export interface UiSelectionsPayload {
+  runConfig: GitHubRunConfig;
+  animeOverrides: Record<string, ActiveSlots>;
+  updatedAt?: string;
 }
 
 export interface AnimeMultiSourceBundle {
@@ -223,7 +270,6 @@ export async function fetchGzippedJson<T>(urls: string[]): Promise<T> {
         continue;
       }
       const ct = (resp.headers.get('content-type') || '').toLowerCase();
-      // If it's direct JSON (e.g. data/anime_merged.json or /api/anime-catalog)
       if (url.endsWith('.json') || ct.includes('application/json')) {
         return (await resp.json()) as T;
       }
