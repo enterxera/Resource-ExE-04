@@ -1,0 +1,6 @@
+{
+  "name": "Anime Official Links Sync",
+  "description": "GitHub Actions repository and live API tester for syncing anime official websites, social media handles, and streaming links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

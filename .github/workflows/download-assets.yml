@@ -1,0 +1,102 @@
+name: Download Static Anime Media Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Sources to download (all, mal, anilist, tmdb)"
+        required: false
+        default: "all"
+        type: string
+      quality:
+        description: "Image quality (original = full 4K/1080p, standard = preview sizes)"
+        required: false
+        default: "original"
+        type: choice
+        options:
+          - original
+          - standard
+      limit:
+        description: "Number of anime to download per run (e.g. 250; 0 = all)"
+        required: false
+        default: "250"
+        type: string
+      offset:
+        description: "Catalog start offset for batching (0, 250, 500...)"
+        required: false
+        default: "0"
+        type: string
+      mal_ids:
+        description: "Optional comma-separated MAL IDs (e.g. 1,16498,52991)"
+        required: false
+        default: ""
+        type: string
+      logo_langs:
+        description: "Logo languages to download (e.g. en,ja or all)"
+        required: false
+        default: "en,ja"
+        type: string
+      save_target:
+        description: "Where to save downloaded image files"
+        required: false
+        default: "release_archive"
+        type: choice
+        options:
+          - release_archive
+          - repo
+
+permissions:
+  contents: write
+
+jobs:
+  download-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: "1"
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Full Quality Media Assets & Metadata
+        run: |
+          python3 -u scripts/download_assets.py \
+            --sources "${{ github.event.inputs.sources || 'all' }}" \
+            --quality "${{ github.event.inputs.quality || 'original' }}" \
+            --limit "${{ github.event.inputs.limit || '250' }}" \
+            --offset "${{ github.event.inputs.offset || '0' }}" \
+            --mal-ids "${{ github.event.inputs.mal_ids }}" \
+            --logo-langs "${{ github.event.inputs.logo_langs || 'en,ja' }}" \
+            --with-actors \
+            --with-staff
+
+      - name: Commit Static Assets to Repository
+        if: ${{ (github.event.inputs.save_target || 'repo') == 'repo' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/assets
+          if git diff --staged --quiet; then
+            echo "No new asset files to commit."
+          else
+            git commit -m "chore(assets): save full-quality anime assets (mal/anilist/tmdb) [offset-${{ github.event.inputs.offset || '0' }}]"
+            git push
+          fi
+
+      - name: Package & Publish to GitHub Release
+        if: ${{ github.event.inputs.save_target == 'release_archive' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARCHIVE="anime-assets-offset-${{ github.event.inputs.offset || '0' }}.tar.gz"
+          tar -czf "$ARCHIVE" -C data assets
+          TAG="assets-batch-${{ github.event.inputs.offset || '0' }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Anime Static Assets Batch (${{ github.event.inputs.offset || '0' }})" --notes "Static full-quality assets from Official MAL CDN, AniList, and TMDB."
+          gh release upload "$TAG" "$ARCHIVE" --clobber

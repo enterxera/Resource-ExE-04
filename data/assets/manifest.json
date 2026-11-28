@@ -1,0 +1,166 @@
+{
+  "updated_at": "2026-11-28T04:58:16Z",
+  "mapping_source": "https://raw.githubusercontent.com/enterxera/Resource-ExE-03/main/data/anime_merged.json.gz",
+  "total_indexed": 3,
+  "last_batch_totals": {
+    "mal_poster": 2,
+    "anilist_cover": 2,
+    "anilist_banner": 2,
+    "anilist_avatar": 12,
+    "tmdb_poster": 0,
+    "tmdb_backdrop": 0,
+    "tmdb_logo": 0
+  },
+  "entries": {
+    "1": {
+      "mal_id": 1,
+      "title": "Cowboy Bebop",
+      "poster": "1/poster.png",
+      "banner": "1/banner.jpg",
+      "backdrop": "1/backdrop.jpg",
+      "logo": "1/logo.png",
+      "avatars": [
+        {
+          "name": "Spike Spiegel",
+          "file": "1/avatars/1_1.png"
+        },
+        {
+          "name": "Faye Valentine",
+          "file": "1/avatars/2_2.png"
+        },
+        {
+          "name": "Edward Wong Hau Pepelu Tivrusky IV",
+          "file": "1/avatars/3_16.png"
+        },
+        {
+          "name": "Jet Black",
+          "file": "1/avatars/4_3.png"
+        }
+      ],
+      "sources": {
+        "mal": {
+          "poster": "1/mal/poster.webp",
+          "source_url": "https://cdn.myanimelist.net/images/anime/4/19644l.webp"
+        },
+        "anilist": {
+          "cover": "1/anilist/cover.png",
+          "banner": "1/anilist/banner.jpg",
+          "avatars": [
+            {
+              "name": "Spike Spiegel",
+              "file": "1/anilist/avatars/1_1.png"
+            },
+            {
+              "name": "Faye Valentine",
+              "file": "1/anilist/avatars/2_2.png"
+            },
+            {
+              "name": "Edward Wong Hau Pepelu Tivrusky IV",
+              "file": "1/anilist/avatars/3_16.png"
+            },
+            {
+              "name": "Jet Black",
+              "file": "1/anilist/avatars/4_3.png"
+            },
+            {
+              "name": "Ein",
+              "file": "1/anilist/avatars/5_4.jpg"
+            },
+            {
+              "name": "Vicious",
+              "file": "1/anilist/avatars/6_2734.jpg"
+            }
+          ]
+        }
+      }
+    },
+    "16498": {
+      "mal_id": 16498,
+      "title": "Attack on Titan",
+      "poster": "16498/poster.jpg",
+      "banner": "16498/banner.jpg",
+      "backdrop": "16498/backdrop.jpg",
+      "logo": "16498/logo.png",
+      "avatars": [
+        {
+          "name": "Eren Yeager",
+          "file": "16498/avatars/1_40882.jpg"
+        },
+        {
+          "name": "Mikasa Ackerman",
+          "file": "16498/avatars/2_40881.png"
+        },
+        {
+          "name": "Armin Arlert",
+          "file": "16498/avatars/3_46494.png"
+        },
+        {
+          "name": "Levi",
+          "file": "16498/avatars/4_45627.png"
+        }
+      ],
+      "sources": {
+        "mal": {
+          "poster": "16498/mal/poster.jpg",
+          "source_url": "https://cdn.myanimelist.net/images/anime/10/47347l.jpg"
+        },
+        "anilist": {
+          "cover": "16498/anilist/cover.jpg",
+          "banner": "16498/anilist/banner.jpg",
+          "avatars": [
+            {
+              "name": "Eren Yeager",
+              "file": "16498/anilist/avatars/1_40882.jpg"
+            },
+            {
+              "name": "Mikasa Ackerman",
+              "file": "16498/anilist/avatars/2_40881.png"
+            },
+            {
+              "name": "Armin Arlert",
+              "file": "16498/anilist/avatars/3_46494.png"
+            },
+            {
+              "name": "Levi",
+              "file": "16498/anilist/avatars/4_45627.png"
+            },
+            {
+              "name": "Hange Zoe",
+              "file": "16498/anilist/avatars/5_71121.png"
+            },
+            {
+              "name": "Erwin Smith",
+              "file": "16498/anilist/avatars/6_46496.png"
+            }
+          ]
+        }
+      }
+    },
+    "52991": {
+      "mal_id": 52991,
+      "title": "Frieren: Beyond Journey's End",
+      "poster": "52991/poster.jpg",
+      "banner": "52991/banner.jpg",
+      "backdrop": "52991/backdrop.jpg",
+      "logo": "52991/logo.png",
+      "avatars": [
+        {
+          "name": "Frieren",
+          "file": "52991/avatars/1_176754.png"
+        },
+        {
+          "name": "Fern",
+          "file": "52991/avatars/2_183965.png"
+        },
+        {
+          "name": "Stark",
+          "file": "52991/avatars/3_184313.jpg"
+        },
+        {
+          "name": "Himmel",
+          "file": "52991/avatars/4_184311.png"
+        }
+      ]
+    }
+  }
+}
