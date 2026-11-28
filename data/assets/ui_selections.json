@@ -1,0 +1,33 @@
+{
+  "runConfig": {
+    "sources": "all",
+    "quality": "original",
+    "limit": "0",
+    "offset": "0",
+    "mal_ids": "16498",
+    "logo_langs": "en,ja",
+    "save_target": "release_archive",
+    "selected_mal_ids": [
+      16498
+    ],
+    "updated_at": "2026-11-28T09:51:20.108Z"
+  },
+  "animeOverrides": {
+    "16498": {
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/10/47347l.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg",
+      "bannerUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg",
+      "logoUrl": "https://image.tmdb.org/t/p/original/csy774JSTIoo4KUkrFWtU9SHA8j.png",
+      "avatarOverrides": {
+        "130625": {
+          "characterId": 130625,
+          "characterName": "Phil",
+          "included": true,
+          "activeMode": "actor"
+        }
+      },
+      "staffOverrides": {}
+    }
+  },
+  "updatedAt": "2026-11-28T09:53:33.216Z"
+}
